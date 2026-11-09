@@ -25,7 +25,7 @@ function segments(line: Line): { chord: string; text: string }[] {
   return out;
 }
 
-/** 手机演出 / 电脑练习用的和弦歌词谱 */
+/** 手机演出 / 原谱练习用的和弦歌词谱 */
 export function ChordSheet({ song, activeIndex, showChords = true, fontSize = 20, onLineClick, window: win }: Props) {
   const style = { '--sheet-font': `${fontSize}px` } as CSSProperties;
   return (

@@ -129,7 +129,7 @@ export function MvDemoPage() {
           </div>
           <nav className="mv-nav" aria-label="功能入口">
             <Link to="/perform"><Icon name="phone" size={19} /><span>手机演出</span><Icon name="arrow" size={15} /></Link>
-            <Link to="/practice"><Icon name="guitar" size={19} /><span>电脑练习</span><Icon name="arrow" size={15} /></Link>
+            <Link to="/practice"><Icon name="guitar" size={19} /><span>原谱练习</span><Icon name="arrow" size={15} /></Link>
             <button onClick={openDisplay}><Icon name="monitor" size={19} /><span>大屏歌词</span><Icon name="arrow" size={15} /></button>
           </nav>
           <div className="mv-options">

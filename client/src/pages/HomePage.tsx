@@ -27,7 +27,7 @@ export function HomePage() {
             <div className="mode-card__art phone-art" aria-hidden="true"><div className="phone-art__speaker" /><span>C</span><i /><span>Am</span><i /><span>F</span><i /><div className="phone-art__home" /></div>
           </Link>
           <Link to="/practice" className="mode-card mode-card--practice" onMouseMove={moveSpotlight}>
-            <div className="mode-card__copy"><h2>电脑练习</h2><p>词谱 + 原图，本地控制</p><span className="mode-card__action">开始练习<Icon name="arrow" size={19} /></span></div>
+            <div className="mode-card__copy"><h2>原谱练习</h2><p>原谱 + 词谱，本地控制</p><span className="mode-card__action">开始练习<Icon name="arrow" size={19} /></span></div>
             <div className="mode-card__art practice-art" aria-hidden="true"><Icon name="guitar" size={124} /><span className="practice-art__lines" /></div>
           </Link>
         </div>

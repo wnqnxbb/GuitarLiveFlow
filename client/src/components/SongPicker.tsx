@@ -8,7 +8,7 @@ interface Props {
   value: number | null;
   onChange: (id: number) => void;
   onClose?: () => void;
-  /** list = 手机上的纵向列表（默认）；cards = 电脑端的卡片宫格 */
+  /** list = 手机上的纵向列表（默认）；cards = 宽屏的卡片宫格 */
   variant?: 'list' | 'cards';
 }
 

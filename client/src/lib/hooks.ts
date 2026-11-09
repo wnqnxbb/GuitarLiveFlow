@@ -142,15 +142,23 @@ export function useAutoAdvance(enabled: boolean, secondsPerLine: number, onTick:
   }, [enabled, secondsPerLine]);
 }
 
-/** 让当前行滚到容器中间 */
+/** 让当前行滚到可视区域中间；容器本身可滚动时滚容器，否则滚整页。 */
 export function useScrollToActive(containerRef: React.RefObject<HTMLElement | null>, activeIndex: number, smooth = true) {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
     const el = container.querySelector<HTMLElement>(`[data-line="${activeIndex}"]`);
     if (!el) return;
-    const top = el.offsetTop - container.clientHeight / 2 + el.offsetHeight / 2;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    container.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduced ? 'smooth' : 'auto' });
+    const behavior: ScrollBehavior = smooth && !reduced ? 'smooth' : 'auto';
+    const overflowY = getComputedStyle(container).overflowY;
+    const containerScrolls = /(auto|scroll|overlay)/.test(overflowY) && container.scrollHeight > container.clientHeight;
+    if (containerScrolls) {
+      const top = el.offsetTop - container.clientHeight / 2 + el.offsetHeight / 2;
+      container.scrollTo({ top: Math.max(0, top), behavior });
+    } else {
+      // 手机端谱子参与整页滚动，交给浏览器滚动所有需要滚动的祖先元素
+      el.scrollIntoView({ behavior, block: 'center', inline: 'nearest' });
+    }
   }, [containerRef, activeIndex, smooth]);
 }

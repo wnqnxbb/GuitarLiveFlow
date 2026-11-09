@@ -81,6 +81,7 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 .page { min-height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); }
 .hint { color: var(--muted); font-size: 13px; }
 .hint--bottom { text-align: center; margin: 6px 0 calc(6px + var(--safe-bottom)); }
+.hint__touch { display: none; }
 .error { color: #c0392b; }
 
 /* ---- 顶栏与按钮 ---- */
@@ -203,7 +204,7 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 .picker__title { font-size: 18px; font-weight: 600; }
 .picker__meta { color: var(--muted); font-size: 13px; }
 .picker__empty { color: var(--muted); padding: 24px; text-align: center; }
-/* 电脑练习页：卡片宫格 */
+/* 原谱练习页：卡片宫格 */
 .picker__gallery {
   flex: 1; min-height: 0; overflow-y: auto;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -366,6 +367,12 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 .practice__body.has-image { grid-template-columns: minmax(360px, 1fr) minmax(0, 1fr); }
 .practice__sheet { overflow-y: auto; }
 .practice__images { overflow-y: auto; border-left: 1px solid var(--border); background: #fff; }
+.practice__images-title {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 9px 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--muted);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border);
+}
 .practice__images img { width: 100%; display: block; cursor: zoom-in; }
 /* 平铺模式：多张谱子横向等分铺满整屏，每列内部可垂直滚动 */
 .practice__body.is-tile { grid-template-columns: 1fr; }
@@ -393,10 +400,32 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 .lightbox__bar .btn { color: #eee; font-size: 20px; line-height: 1; padding: 6px 14px; }
 .lightbox__count { color: #eee; font-size: 13px; min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
 @media (max-width: 800px) {
-  .practice__body.has-image { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-  .practice__images { border-left: 0; border-top: 1px solid var(--border); }
-  /* 窄屏平铺改为横向滚动，每列至少 1/2 屏宽，保证谱子可读 */
-  .practice__tiles { grid-auto-columns: minmax(48vw, 1fr); overflow-x: auto; }
+  /* 练习页在窄屏改为整页纵向滚动，词谱与原谱依次排开，避免多个内层滚动区抢走上下滑动手势 */
+  .practice { height: auto; min-height: 100dvh; }
+  .practice__body,
+  .practice__body.has-image,
+  .practice__body.is-tile { display: block; flex: none; min-height: 0; }
+  .practice__sheet { overflow: visible; padding-inline: 0; }
+  .practice__body.has-image .perform__spacer { height: 32px; }
+  .practice__body:not(.has-image) .perform__spacer { height: 45vh; }
+  .practice__images { overflow: visible; border-left: 0; border-top: 1px solid var(--border); }
+  .practice__images img { height: auto; }
+  .practice__tiles {
+    display: flex; flex-direction: column; height: auto; overflow: visible;
+    gap: 12px; padding: 12px; background: transparent;
+  }
+  .practice__tile { overflow: hidden; border-radius: 12px; }
+  .practice__tile img { height: auto; }
+  /* 工具排成一行横向滑动，别让顶栏占掉半屏高度 */
+  .practice .bar__tools {
+    width: 100%; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none;
+  }
+  .practice .bar__tools::-webkit-scrollbar { display: none; }
+  .practice .tool-group { flex: 0 0 auto; }
+  .hint__desktop { display: none; }
+  .hint__touch { display: inline; }
+  .practice .hint--bottom { margin: 0; padding: 10px 16px calc(18px + var(--safe-bottom)); }
 }
 
 /* ---- 管理页 ---- */
