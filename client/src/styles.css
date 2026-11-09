@@ -192,7 +192,9 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 }
 
 /* ---- 选歌 ---- */
-.picker { display: flex; flex-direction: column; flex: 1; }
+/* 选歌页统一由整页滚动承担滚动：不要再给列表/宫格套内层滚动区，
+   否则内层容器只吃掉一点滚轮、页面滚动条又同时存在，滚动手感会互相打架 */
+.picker { display: flex; flex-direction: column; flex: none; }
 .picker__head { display: flex; gap: 8px; padding: 12px; }
 .picker__head .input { flex: 1; }
 .picker__list { list-style: none; margin: 0; padding: 0 12px calc(12px + var(--safe-bottom)); }
@@ -206,7 +208,6 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
 .picker__empty { color: var(--muted); padding: 24px; text-align: center; }
 /* 原谱练习页：卡片宫格 */
 .picker__gallery {
-  flex: 1; min-height: 0; overflow-y: auto;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px; align-content: start;
   padding: 0 12px calc(12px + var(--safe-bottom));
@@ -424,10 +425,6 @@ code { background: rgba(0,0,0,.06); padding: 0 .3em; border-radius: 4px; }
   .practice .bar__tools { width: 100%; flex-wrap: wrap; gap: 6px 8px; }
   .practice .tool-group { flex: 0 1 auto; }
   .practice .tool-group .btn { min-height: 38px; padding: 6px 9px; font-size: 12.5px; }
-  /* 选歌列表同样改整页滚动：内层滚动区在手机上容易卡顿且抢手势 */
-  .picker { flex: none; }
-  .picker__list,
-  .picker__gallery { overflow: visible; min-height: 0; }
   /* 光晕层在手机上是纯装饰，还会把卡片四周撑出横向溢出，直接隐藏 */
   .picker__gallery .song-card-glow > .edge-light { display: none; }
   .hint__desktop { display: none; }
